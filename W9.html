@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #e3f2fd;
+            padding: 50px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Weather App</h2>
+
+<input type="text" id="city" placeholder="Enter city name">
+<button onclick="getWeather()">Search</button>
+
+<div id="result"></div>
+
+<script>
+
+// Local data (acts like server data)
+const weatherData = {
+    pune: { temp: 30, humidity: 60, condition: "Sunny" },
+    mumbai: { temp: 32, humidity: 70, condition: "Humid" },
+    delhi: { temp: 35, humidity: 50, condition: "Hot" },
+    bangalore: { temp: 28, humidity: 65, condition: "Cloudy" }
+};
+
+function getWeather() {
+    let city = document.getElementById("city").value.toLowerCase();
+
+    let xhr = new XMLHttpRequest();
+
+    xhr.onload = function () {
+        let allData = JSON.parse(xhr.responseText); // convert JSON → object
+        let data = allData[city];
+
+        if (data) {
+            document.getElementById("result").innerHTML =
+                "Temperature: " + data.temp + "°C <br>" +
+                "Humidity: " + data.humidity + "% <br>" +
+                "Condition: " + data.condition;
+        } else {
+            document.getElementById("result").innerHTML = "City not found";
+        }
+    };
+
+    xhr.open("GET", "data.json", true); // NOW REAL
+    xhr.send();
+}
+</script>
+
+</body>
+</html>

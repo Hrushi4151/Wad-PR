@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register & Login</title>
+</head>
+<body>
+
+<h2>Registration</h2>
+
+<form onsubmit="register(event)">
+    Name: <input id="name" required><br><br>
+    Email: <input id="email" type="email" required><br><br>
+    Mobile: <input id="mobile" required><br><br>
+    DOB: <input id="dob" type="date" required><br><br>
+    City: <input id="city" required><br><br>
+    Address: <input id="address" required><br><br>
+    Password: <input id="password" type="password" required><br><br>
+
+    <button>Register</button>
+</form>
+
+<hr>
+
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+    Email: <input id="loginEmail" required><br><br>
+    Password: <input id="loginPass" type="password" required><br><br>
+    <button>Login</button>
+</form>
+
+<script>
+
+// get users
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// register
+function register(e){
+    e.preventDefault();
+
+    let user = {
+        name: name.value,
+        email: email.value,
+        mobile: mobile.value,
+        dob: dob.value,
+        city: city.value,
+        address: address.value,
+        password: password.value
+    };
+
+    // simple validation
+    if(user.mobile.length !== 10){
+        alert("Mobile must be 10 digits");
+        return;
+    }
+
+    users.push(user);
+
+    // AJAX POST (simulated)
+    fetch("save", {
+        method: "POST",
+        body: JSON.stringify(users)
+    }).then(()=>{
+        localStorage.setItem("users", JSON.stringify(users));
+        alert("Registered!");
+    });
+}
+
+// login
+function login(e){
+    e.preventDefault();
+
+    let email = loginEmail.value;
+    let pass = loginPass.value;
+
+    let found = users.find(u => u.email === email && u.password === pass);
+
+    if(found){
+        alert("Login Success");
+        window.location = "data.html";
+    } else {
+        alert("Invalid credentials");
+    }
+}
+
+</script>
+
+</body>
+</html>

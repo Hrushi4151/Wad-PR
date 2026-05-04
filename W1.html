@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Catalog</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        img {
+            width: 60px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Product Catalog</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Image</th>
+            <th>Price (₹)</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody id="tableData"></tbody>
+</table>
+
+<br>
+
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+let products = [
+    {name:"Wireless Headphones", img:"https://via.placeholder.com/60", price:"7999", desc:"Noise-cancelling headphones"},
+    {name:"Smartwatch", img:"https://via.placeholder.com/60", price:"12999", desc:"Fitness smartwatch"},
+    {name:"Gaming Mouse", img:"https://via.placeholder.com/60", price:"2499", desc:"Gaming mouse"},
+    {name:"Laptop Stand", img:"https://via.placeholder.com/60", price:"1999", desc:"Aluminium stand"},
+];
+
+// add more products for pagination
+for(let i=1;i<=15;i++){
+    products.push({
+        name:"Product "+i,
+        img:"https://via.placeholder.com/60",
+        price:1000+i,
+        desc:"Sample product"
+    });
+}
+
+let page = 1;
+let limit = 10;
+
+function showData(){
+    let start = (page-1)*limit;
+    let end = start + limit;
+
+    let data = products.slice(start,end);
+
+    let html = "";
+    data.forEach(p=>{
+        html += `<tr>
+            <td>${p.name}</td>
+            <td><img src="${p.img}"></td>
+            <td>₹${p.price}</td>
+            <td>${p.desc}</td>
+        </tr>`;
+    });
+
+    document.getElementById("tableData").innerHTML = html;
+}
+
+function next(){
+    if(page*limit < products.length){
+        page++;
+        showData();
+    }
+}
+
+function prev(){
+    if(page > 1){
+        page--;
+        showData();
+    }
+}
+
+showData();
+</script>
+
+</body>
+</html>
