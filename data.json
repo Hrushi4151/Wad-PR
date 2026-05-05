@@ -1,5 +1,5 @@
 {
-    "pune": { "temp": 30, "humidity": 60, "condition": "Sunny" },
+    "pne": { "temp": 30, "humidity": 60, "condition": "Sunny" },
     "mumbai": { "temp": 32, "humidity": 70, "condition": "Humid" },
     "delhi": { "temp": 35, "humidity": 50, "condition": "Hot" },
     "bangalore": { "temp": 28, "humidity": 65, "condition": "Cloudy" }

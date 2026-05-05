@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+</head>
+<body>
+
+<h2>Users</h2>
+
+<button onclick="loadUsers()">Load Users</button>
+
+<ul id="list"></ul>
+
+<script>
+function loadUsers() {
+    fetch("http://localhost:3000/users")
+    .then(res => res.json())
+    .then(data => {
+        let html = "";
+        data.forEach(u => {
+            html += `<li>${u.name} - ${u.email}</li>`;
+        });
+        document.getElementById("list").innerHTML = html;
+    }).catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>

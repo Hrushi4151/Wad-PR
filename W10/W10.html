@@ -1,77 +1,125 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>To-Do List</title>
+    <title>AJAX To-Do List</title>
+
     <style>
-        body { font-family: Arial; text-align: center; }
-        input, button { padding: 8px; margin: 5px; }
-        li { list-style: none; margin: 10px; }
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input { padding: 8px; }
+        button { margin: 5px; padding: 6px; }
+        li { margin: 10px; }
     </style>
 </head>
+
 <body>
 
-<h2>To-Do List</h2>
+<h2>To-Do List (AJAX)</h2>
 
 <input type="text" id="taskInput" placeholder="Enter task">
 <button onclick="addTask()">Add</button>
 
-<ul id="list"></ul>
+<ul id="taskList"></ul>
 
 <script>
-let tasks = [];
 
-// Load tasks from server
+// 🔹 Load tasks from "server"
 function loadTasks() {
-    fetch("tasks.json")
-    .then(res => res.json())
-    .then(data => {
-        tasks = data;
-        display();
-    });
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "server", true);
+
+    xhr.onload = function () {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        displayTasks(tasks);
+    };
+
+    xhr.send();
 }
 
-// Display tasks
-function display() {
+// 🔹 Display tasks
+function displayTasks(tasks) {
     let html = "";
-    tasks.forEach((t, i) => {
-        html += `<li>
-            ${t} 
-            <button onclick="deleteTask(${i})">❌</button>
+
+    tasks.forEach((task, index) => {
+        html += `
+        <li>
+            ${task}
+            <button onclick="editTask(${index})">Edit</button>
+            <button onclick="deleteTask(${index})">Delete</button>
         </li>`;
     });
-    document.getElementById("list").innerHTML = html;
+
+    document.getElementById("taskList").innerHTML = html;
 }
 
-// Add task
+// 🔹 Add task (AJAX POST simulation)
 function addTask() {
     let task = document.getElementById("taskInput").value;
-    if(task === "") return;
 
-    tasks.push(task);
-    saveTasks();
-}
+    if (task === "") return;
 
-// Delete task
-function deleteTask(index) {
-    tasks.splice(index, 1);
-    saveTasks();
-}
+    let xhr = new XMLHttpRequest();
 
-// Save to server (AJAX)
-function saveTasks() {
-    fetch("save.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(tasks)
-    })
-    .then(() => {
-        display();
+    xhr.open("POST", "server", true);
+
+    xhr.onload = function () {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        tasks.push(task);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+
         document.getElementById("taskInput").value = "";
-    });
+        loadTasks();
+    };
+
+    xhr.send();
 }
 
-// Load on start
+// 🔹 Delete task
+function deleteTask(index) {
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("DELETE", "server", true);
+
+    xhr.onload = function () {
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        tasks.splice(index, 1);
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+
+        loadTasks();
+    };
+
+    xhr.send();
+}
+
+// 🔹 Edit task
+function editTask(index) {
+    let tasks =  JSON.parse(localStorage.getItem("tasks")) || [];
+    let updated = prompt("Edit task:", tasks[index]);
+
+    if (updated !== null) {
+
+        let xhr = new XMLHttpRequest();
+
+        xhr.open("PUT", "server", true);
+
+        xhr.onload = function () {
+            tasks[index] = updated;
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+            loadTasks();
+        };
+
+        xhr.send();
+    }
+}
+
+// 🔹 Initial load
 loadTasks();
+
 </script>
 
 </body>
